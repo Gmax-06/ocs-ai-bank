@@ -1,0 +1,16 @@
+{
+  "host": "127.0.0.1",
+  "port": 18321,
+  "debug": true,
+  "concurrency": 2,
+  "timeoutMs": 60000,
+  "primary": {
+    "baseURL": "https://api.deepseek.com/v1/chat/completions",
+    "apiKeyEnv": "DEEPSEEK_API_KEY",
+    "model": "deepseek-chat",
+    "supportsImage": false,
+    "temperature": 0.1,
+    "maxTokens": 1500
+  },
+  "fallbacks": []
+}

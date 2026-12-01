@@ -1,0 +1,13 @@
+node_modules/
+config.json
+logs/
+data/
+*.log
+*.bak
+*.bak-*
+boot.vbs
+test-*.png
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
