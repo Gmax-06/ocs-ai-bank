@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Syntax check
+        run: |
+          for f in server.mjs apply-config.mjs watch.mjs test/*.mjs; do
+            node --check "$f"
+          done
+
+      - name: Boot with a stub model and hit /health
+        run: |
+          cp config.example.json config.json
+          node -e "const fs=require('fs');const c=JSON.parse(fs.readFileSync('config.json','utf8'));c.primary.baseURL='http://127.0.0.1:9/v1/chat/completions';c.primary.apiKey='stub';c.primary.supportsImage=true;c.debug=false;fs.writeFileSync('config.json',JSON.stringify(c));"
+          node server.mjs &
+          for i in $(seq 1 20); do
+            curl -fsS http://127.0.0.1:18321/health -o /tmp/health.json && break
+            sleep 0.5
+          done
+          cat /tmp/health.json
+          grep -q '"ok":true' /tmp/health.json

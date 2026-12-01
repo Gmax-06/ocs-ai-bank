@@ -1,5 +1,7 @@
 # ocs-ai-bank
 
+[![ci](https://github.com/Gmax-06/ocs-ai-bank/actions/workflows/ci.yml/badge.svg)](https://github.com/Gmax-06/ocs-ai-bank/actions/workflows/ci.yml)
+
 **把任意 OpenAI 兼容的大模型接成 OCS 网课助手的题库。**
 
 OCS（online-course-script）的「题库」是一个插件机制：它把题目 `POST` 给一个 URL，
@@ -27,7 +29,7 @@ OCS 脚本 ──POST /search──> 127.0.0.1:18321 ──> 你的模型 ──
 ## 快速开始（Windows）
 
 ```powershell
-git clone https://github.com/<Gmax-06>/ocs-ai-bank.git
+git clone https://github.com/Gmax-06/ocs-ai-bank.git
 cd ocs-ai-bank
 
 copy config.example.json config.json
